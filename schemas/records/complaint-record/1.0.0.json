@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appneedsclaw://records/complaint-record/1.0.0",
+  "title": "Complaint Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "source",
+    "source_url",
+    "app_or_topic",
+    "rating_or_signal",
+    "created_at",
+    "title",
+    "body",
+    "normalized_text",
+    "metadata"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "enum": ["google-play", "reddit", "hn-algolia", "app-store"]
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "app_or_topic": {
+      "type": "string"
+    },
+    "rating_or_signal": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "normalized_text": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object"
+    }
+  }
+}

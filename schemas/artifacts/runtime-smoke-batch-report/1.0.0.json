@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "needforge://artifacts/runtime-smoke-batch-report/1.0.0",
+  "title": "Runtime Smoke Batch Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "generated_at",
+    "overall_status",
+    "selection",
+    "summary",
+    "items",
+    "notes"
+  ],
+  "properties": {
+    "schema": {
+      "const": "runtime-smoke-batch-report"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "overall_status": {
+      "type": "string",
+      "enum": ["passed", "failed"]
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requested_run_ids", "regression_set", "regression_set_source", "keyword_filter", "limit", "selected_run_ids"],
+      "properties": {
+        "requested_run_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "regression_set": {
+          "type": "string"
+        },
+        "regression_set_source": {
+          "type": "string"
+        },
+        "keyword_filter": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "selected_run_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total_runs", "passed_runs", "failed_runs"],
+      "properties": {
+        "total_runs": { "type": "integer", "minimum": 0 },
+        "passed_runs": { "type": "integer", "minimum": 0 },
+        "failed_runs": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "run_id",
+          "keyword",
+          "current_phase",
+          "overall_status",
+          "generated_at",
+          "product_name",
+          "write_smoke_status",
+          "failure_reason",
+          "report_path"
+        ],
+        "properties": {
+          "run_id": { "type": "string" },
+          "keyword": { "type": "string" },
+          "current_phase": { "type": "string" },
+          "overall_status": {
+            "type": "string",
+            "enum": ["passed", "failed"]
+          },
+          "generated_at": { "type": "string" },
+          "product_name": { "type": "string" },
+          "write_smoke_status": { "type": "string" },
+          "failure_reason": { "type": "string" },
+          "report_path": { "type": "string" }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "research_report_paths": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["json", "md"],
+      "properties": {
+        "json": { "type": "string" },
+        "md": { "type": "string" }
+      }
+    }
+  }
+}

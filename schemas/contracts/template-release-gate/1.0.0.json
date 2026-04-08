@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appneedsclaw://contracts/template-release-gate/1.0.0",
+  "title": "Template Release Gate Report",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": {
+        "en": {"type": "string"},
+        "zh": {"type": "string"}
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "generated_at",
+    "template_id",
+    "template",
+    "overall_status",
+    "required_gate_count",
+    "passed_gate_count",
+    "stages"
+  ],
+  "properties": {
+    "schema": {"const": "template-release-gate"},
+    "schema_version": {"const": "1.0.0"},
+    "generated_at": {"type": "string"},
+    "template_id": {"type": "string"},
+    "template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["template_id", "name", "name_localized", "lifecycle", "generation_status"],
+      "properties": {
+        "template_id": {"type": "string"},
+        "name": {"type": "string"},
+        "name_localized": {"$ref": "#/$defs/localizedText"},
+        "lifecycle": {"type": "string"},
+        "generation_status": {"type": "string"}
+      }
+    },
+    "overall_status": {
+      "type": "string",
+      "enum": ["passed", "failed", "mismatch", "missing", "planned", "unknown"]
+    },
+    "required_gate_count": {"type": "integer", "minimum": 0},
+    "passed_gate_count": {"type": "integer", "minimum": 0},
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stage_id",
+          "stage_name",
+          "stage_name_localized",
+          "source_type",
+          "baseline_name",
+          "report_path",
+          "exists",
+          "status",
+          "expected_overall_status",
+          "actual_overall_status",
+          "summary",
+          "notes",
+          "notes_localized"
+        ],
+        "properties": {
+          "stage_id": {"type": "string"},
+          "stage_name": {"type": "string"},
+          "stage_name_localized": {"$ref": "#/$defs/localizedText"},
+          "source_type": {"type": "string"},
+          "baseline_name": {"type": "string"},
+          "report_path": {"type": "string"},
+          "exists": {"type": "boolean"},
+          "status": {
+            "type": "string",
+            "enum": ["passed", "failed", "mismatch", "missing", "planned"]
+          },
+          "expected_overall_status": {"type": "string"},
+          "actual_overall_status": {"type": "string"},
+          "summary": {"type": "object"},
+          "notes": {"type": "array", "items": {"type": "string"}},
+          "notes_localized": {"type": "array", "items": {"$ref": "#/$defs/localizedText"}}
+        }
+      }
+    }
+  }
+}

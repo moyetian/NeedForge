@@ -1,0 +1,92 @@
+{
+  "query": "habit tracker",
+  "sources": {
+    "google-play": [
+      {
+        "app_name": "Focus Habit Tracker",
+        "rating": 2,
+        "review_title": "Setup takes too long",
+        "review_body": "I wanted a quick daily check-in, but the app makes me configure categories, reminders, and goals before I can log anything.",
+        "review_url": "https://play.google.com/store/apps/details?id=com.example.focushabit&reviewId=gp1",
+        "reviewed_at": "2026-01-12T08:10:00Z",
+        "region": "us"
+      },
+      {
+        "app_name": "Focus Habit Tracker",
+        "rating": 1,
+        "review_title": "Missing a day ruins the whole streak",
+        "review_body": "The streak system feels punishing. One missed day and the app acts like I failed completely instead of helping me recover.",
+        "review_url": "https://play.google.com/store/apps/details?id=com.example.focushabit&reviewId=gp2",
+        "reviewed_at": "2026-02-08T11:30:00Z",
+        "region": "gb"
+      },
+      {
+        "app_name": "Routine Lift",
+        "rating": 2,
+        "review_title": "Good idea, too much noise",
+        "review_body": "There are charts, badges, and popups everywhere. I just need a tiny habit tracker, not a dashboard fighting for attention.",
+        "review_url": "https://play.google.com/store/apps/details?id=com.example.routinelift&reviewId=gp3",
+        "reviewed_at": "2026-02-21T17:42:00Z",
+        "region": "ca"
+      }
+    ],
+    "reddit": [
+      {
+        "subreddit": "selfimprovement",
+        "topic": "habit tracker",
+        "score": 84,
+        "title": "Why do habit trackers punish you for being human?",
+        "body": "I want something that helps me restart after a bad week. Most apps only care about streak perfection and that makes me quit.",
+        "permalink": "https://www.reddit.com/r/selfimprovement/comments/example1",
+        "created_at": "2026-01-29T13:00:00Z"
+      },
+      {
+        "subreddit": "productivity",
+        "topic": "habit tracker",
+        "score": 53,
+        "title": "Need a tracker that is fast on mobile web",
+        "body": "Every tracker I try wants too many taps. I need to open it, log one thing, and move on in under ten seconds.",
+        "permalink": "https://www.reddit.com/r/productivity/comments/example2",
+        "created_at": "2026-02-16T19:20:00Z"
+      },
+      {
+        "subreddit": "adhd",
+        "topic": "habit tracker",
+        "score": 66,
+        "title": "Looking for a gentle routine tracker",
+        "body": "I keep bouncing off apps that assume consistency from day one. I need softer reminders and easier re-entry after missing days.",
+        "permalink": "https://www.reddit.com/r/adhd/comments/example3",
+        "created_at": "2026-03-03T09:45:00Z"
+      }
+    ],
+    "hn-algolia": [
+      {
+        "topic": "habit tracker",
+        "points": 37,
+        "title": "Building for habit recovery instead of streak worship",
+        "comment_text": "Most habit tools optimize for daily streaks, but the real product gap is recovery flow after interruptions.",
+        "source_url": "https://news.ycombinator.com/item?id=100001",
+        "created_at": "2026-02-02T06:05:00Z",
+        "author": "hn_builder"
+      },
+      {
+        "topic": "habit tracker",
+        "points": 21,
+        "title": "The best habit apps feel invisible",
+        "comment_text": "If the tracking UI takes more than a few seconds, it becomes part of the problem instead of the solution.",
+        "source_url": "https://news.ycombinator.com/item?id=100002",
+        "created_at": "2026-02-18T15:15:00Z",
+        "author": "fastloops"
+      },
+      {
+        "topic": "habit tracker",
+        "points": 18,
+        "title": "Thin web trackers beat feature-heavy apps",
+        "comment_text": "For simple personal routines, lightweight web apps often work better than native apps loaded with gamification.",
+        "source_url": "https://news.ycombinator.com/item?id=100003",
+        "created_at": "2026-03-01T20:30:00Z",
+        "author": "quietproduct"
+      }
+    ]
+  }
+}

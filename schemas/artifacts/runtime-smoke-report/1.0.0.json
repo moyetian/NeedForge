@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "needforge://artifacts/runtime-smoke-report/1.0.0",
+  "title": "Runtime Smoke Report Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "stepResult": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["passed", "failed", "pending"]
+        }
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "run_id",
+    "generated_at",
+    "output_root",
+    "overall_status",
+    "frontend",
+    "backend",
+    "notes"
+  ],
+  "properties": {
+    "schema": {
+      "const": "runtime-smoke-report"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "output_root": {
+      "type": "string"
+    },
+    "overall_status": {
+      "type": "string",
+      "enum": ["passed", "failed", "pending"]
+    },
+    "frontend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["install", "build"],
+      "properties": {
+        "install": {
+          "$ref": "#/$defs/stepResult"
+        },
+        "build": {
+          "$ref": "#/$defs/stepResult"
+        }
+      }
+    },
+    "backend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["import", "health", "manifest", "list_habits", "write_smoke"],
+      "properties": {
+        "import": {
+          "$ref": "#/$defs/stepResult"
+        },
+        "health": {
+          "$ref": "#/$defs/stepResult"
+        },
+        "manifest": {
+          "$ref": "#/$defs/stepResult"
+        },
+        "list_habits": {
+          "$ref": "#/$defs/stepResult"
+        },
+        "write_smoke": {
+          "$ref": "#/$defs/stepResult"
+        }
+      }
+    },
+    "failure_reason": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

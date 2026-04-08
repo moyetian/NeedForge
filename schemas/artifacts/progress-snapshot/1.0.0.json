@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "needforge://artifacts/progress-snapshot/1.0.0",
+  "title": "Progress Snapshot Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "schema_version", "run_id", "current_phase", "phase_statuses", "next_action"],
+  "properties": {
+    "schema": {
+      "const": "progress-snapshot"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "current_phase": {
+      "type": "string",
+      "enum": ["P01", "P02", "P03", "P04", "P05", "P06", "P07"]
+    },
+    "phase_statuses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["phase", "status", "summary"],
+        "properties": {
+          "phase": {
+            "type": "string",
+            "enum": ["P01", "P02", "P03", "P04", "P05", "P06", "P07"]
+          },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "running", "completed", "failed"]
+          },
+          "summary": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "next_action": {
+      "type": "string"
+    }
+  }
+}

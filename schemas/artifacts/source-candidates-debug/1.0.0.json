@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appneedsclaw://artifacts/source-candidates-debug/1.0.0",
+  "title": "Source Candidates Debug Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "run_id",
+    "query",
+    "mode",
+    "generated_at",
+    "items"
+  ],
+  "properties": {
+    "schema": {
+      "const": "source-candidates-debug"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "query": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["fixture", "live"]
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "candidate_id",
+          "title",
+          "body_excerpt",
+          "source_url",
+          "status",
+          "scores",
+          "reasons",
+          "metadata"
+        ],
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "candidate_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "body_excerpt": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["accepted", "rejected"]
+          },
+          "scores": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "topic_score",
+              "complaint_score",
+              "product_signal_score",
+              "promo_penalty",
+              "total_score"
+            ],
+            "properties": {
+              "topic_score": {"type": "integer"},
+              "complaint_score": {"type": "integer"},
+              "product_signal_score": {"type": "integer"},
+              "promo_penalty": {"type": "integer"},
+              "total_score": {"type": "integer"}
+            }
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "metadata": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

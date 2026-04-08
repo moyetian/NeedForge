@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "needforge://artifacts/run-summary/1.0.0",
+  "title": "Run Summary Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "schema_version", "run", "counts", "artifacts", "notes"],
+  "properties": {
+    "schema": {
+      "const": "run-summary"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "keyword", "status", "current_phase"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "keyword": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["queued", "running", "completed", "failed"]
+        },
+        "current_phase": {
+          "type": "string",
+          "enum": ["P01", "P02", "P03", "P04", "P05", "P06", "P07"]
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifacts", "evidences", "decisions"],
+      "properties": {
+        "artifacts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evidences": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "decisions": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "formats"],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "formats": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["json", "md"]
+            },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appneedsclaw://artifacts/source-collection-report/1.0.0",
+  "title": "Source Collection Report Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "run_id",
+    "query",
+    "generated_at",
+    "minimum_success_sources",
+    "degraded",
+    "total_records",
+    "sources",
+    "successful_sources",
+    "failed_sources"
+  ],
+  "properties": {
+    "schema": {
+      "const": "source-collection-report"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "query": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "minimum_success_sources": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "degraded": {
+      "type": "boolean"
+    },
+    "total_records": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "status", "record_count", "error_code", "error_message", "retryable"],
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["succeeded", "failed"]
+          },
+          "record_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "error_code": {
+            "type": ["string", "null"]
+          },
+          "error_message": {
+            "type": ["string", "null"]
+          },
+          "retryable": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "successful_sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "failed_sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

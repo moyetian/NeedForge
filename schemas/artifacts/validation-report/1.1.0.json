@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appneedsclaw://artifacts/validation-report/1.1.0",
+  "title": "Validation Report Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": {
+        "en": {"type": "string"},
+        "zh": {"type": "string"}
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "run_id",
+    "generated_at",
+    "output_root",
+    "source_artifacts",
+    "checks"
+  ],
+  "properties": {
+    "schema": {"const": "validation-report"},
+    "schema_version": {"const": "1.1.0"},
+    "run_id": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "output_root": {"type": "string"},
+    "source_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["phase", "artifact_name", "path"],
+        "properties": {
+          "phase": {"type": "string"},
+          "artifact_name": {"type": "string"},
+          "path": {"type": "string"}
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "name_localized", "status", "detail", "detail_localized"],
+        "properties": {
+          "name": {"type": "string"},
+          "name_localized": {"$ref": "#/$defs/localizedText"},
+          "status": {"type": "string", "enum": ["passed", "failed", "pending"]},
+          "detail": {"type": "string"},
+          "detail_localized": {"$ref": "#/$defs/localizedText"}
+        }
+      }
+    }
+  }
+}

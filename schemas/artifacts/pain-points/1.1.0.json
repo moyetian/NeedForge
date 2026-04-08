@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appneedsclaw://artifacts/pain-points/1.1.0",
+  "title": "Pain Points Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": {
+        "en": {"type": "string"},
+        "zh": {"type": "string"}
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "run_id",
+    "generated_at",
+    "source_artifact",
+    "input_summary",
+    "top_pain_ids",
+    "clusters"
+  ],
+  "properties": {
+    "schema": {
+      "const": "pain-points"
+    },
+    "schema_version": {
+      "const": "1.1.0"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "source_artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phase", "artifact_name", "path"],
+      "properties": {
+        "phase": {"type": "string"},
+        "artifact_name": {"type": "string"},
+        "path": {"type": "string"}
+      }
+    },
+    "input_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["raw_records", "unique_records", "successful_sources", "failed_sources", "degraded"],
+      "properties": {
+        "raw_records": {"type": "integer", "minimum": 0},
+        "unique_records": {"type": "integer", "minimum": 0},
+        "successful_sources": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "failed_sources": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "degraded": {"type": "boolean"}
+      }
+    },
+    "top_pain_ids": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "clusters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cluster_id",
+          "title",
+          "title_localized",
+          "summary",
+          "summary_localized",
+          "severity",
+          "source_count",
+          "complaint_count",
+          "evidence_ids",
+          "complaint_ids",
+          "representative_quotes",
+          "signals",
+          "signals_localized",
+          "sources"
+        ],
+        "properties": {
+          "cluster_id": {"type": "string"},
+          "title": {"type": "string"},
+          "title_localized": {"$ref": "#/$defs/localizedText"},
+          "summary": {"type": "string"},
+          "summary_localized": {"$ref": "#/$defs/localizedText"},
+          "severity": {"type": "string", "enum": ["low", "medium", "high"]},
+          "source_count": {"type": "integer", "minimum": 1},
+          "complaint_count": {"type": "integer", "minimum": 1},
+          "evidence_ids": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "complaint_ids": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "representative_quotes": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "signals": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "signals_localized": {
+            "type": "array",
+            "items": {"$ref": "#/$defs/localizedText"}
+          },
+          "sources": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appneedsclaw://artifacts/feature-map/1.2.0",
+  "title": "Feature Map Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": {
+        "en": {"type": "string"},
+        "zh": {"type": "string"}
+      }
+    },
+    "templateSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "name",
+        "name_localized",
+        "lifecycle",
+        "generation_status",
+        "frontend_stack",
+        "backend_stack",
+        "datastore",
+        "capability_summary"
+      ],
+      "properties": {
+        "template_id": {"type": "string"},
+        "name": {"type": "string"},
+        "name_localized": {"$ref": "#/$defs/localizedText"},
+        "lifecycle": {"type": "string"},
+        "generation_status": {"type": "string"},
+        "frontend_stack": {"type": "string"},
+        "backend_stack": {"type": "string"},
+        "datastore": {"type": "string"},
+        "capability_summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["supported", "planned", "unsupported"],
+          "properties": {
+            "supported": {"type": "integer", "minimum": 0},
+            "planned": {"type": "integer", "minimum": 0},
+            "unsupported": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "run_id",
+    "generated_at",
+    "scope_status",
+    "source_artifact",
+    "template",
+    "selected_opportunity_id",
+    "excluded_feature_ids",
+    "compatibility_summary",
+    "features",
+    "top_feature_ids",
+    "template_guardrails",
+    "template_guardrails_localized"
+  ],
+  "properties": {
+    "schema": {"const": "feature-map"},
+    "schema_version": {"const": "1.2.0"},
+    "run_id": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "scope_status": {"type": "string", "enum": ["awaiting_confirmation", "confirmed"]},
+    "source_artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phase", "artifact_name", "path"],
+      "properties": {
+        "phase": {"type": "string"},
+        "artifact_name": {"type": "string"},
+        "path": {"type": "string"}
+      }
+    },
+    "template": {"$ref": "#/$defs/templateSummary"},
+    "selected_opportunity_id": {"type": "string"},
+    "excluded_feature_ids": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "compatibility_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["supported_count", "blocked_count"],
+      "properties": {
+        "supported_count": {"type": "integer", "minimum": 0},
+        "blocked_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "feature_id",
+          "name",
+          "name_localized",
+          "priority",
+          "capability",
+          "supported_by_template",
+          "evidence_ids",
+          "acceptance_checks",
+          "acceptance_checks_localized",
+          "rationale",
+          "rationale_localized",
+          "blocked_reason",
+          "blocked_reason_localized",
+          "status"
+        ],
+        "properties": {
+          "feature_id": {"type": "string"},
+          "name": {"type": "string"},
+          "name_localized": {"$ref": "#/$defs/localizedText"},
+          "priority": {"type": "string", "enum": ["P0", "P1"]},
+          "capability": {"type": "string"},
+          "supported_by_template": {"type": "boolean"},
+          "evidence_ids": {"type": "array", "items": {"type": "string"}},
+          "acceptance_checks": {"type": "array", "items": {"type": "string"}},
+          "acceptance_checks_localized": {
+            "type": "array",
+            "items": {"$ref": "#/$defs/localizedText"}
+          },
+          "rationale": {"type": "string"},
+          "rationale_localized": {"$ref": "#/$defs/localizedText"},
+          "blocked_reason": {"type": ["string", "null"]},
+          "blocked_reason_localized": {"oneOf": [{"$ref": "#/$defs/localizedText"}, {"type": "null"}]},
+          "status": {"type": "string", "enum": ["included", "blocked", "proposed"]}
+        }
+      }
+    },
+    "top_feature_ids": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "template_guardrails": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "template_guardrails_localized": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/localizedText"}
+    }
+  }
+}

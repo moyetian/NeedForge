@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appneedsclaw://contracts/template-scaffold-contract/1.0.0",
+  "title": "Template Scaffold Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": {
+        "en": {"type": "string"},
+        "zh": {"type": "string"}
+      }
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command_id", "stage", "command", "required", "description", "description_localized"],
+      "properties": {
+        "command_id": {"type": "string"},
+        "stage": {"type": "string"},
+        "command": {"type": "string"},
+        "required": {"type": "boolean"},
+        "description": {"type": "string"},
+        "description_localized": {"$ref": "#/$defs/localizedText"}
+      }
+    }
+  },
+  "required": [
+    "template_id",
+    "contract_id",
+    "status",
+    "output_root",
+    "app_manifest_path",
+    "frontend_root",
+    "backend_root",
+    "data_root",
+    "required_paths",
+    "manifest_fields",
+    "validation_checks",
+    "commands",
+    "notes",
+    "notes_localized"
+  ],
+  "properties": {
+    "template_id": {"type": "string"},
+    "contract_id": {"type": "string"},
+    "status": {"type": "string", "enum": ["available", "planned"]},
+    "output_root": {"type": "string"},
+    "app_manifest_path": {"type": "string"},
+    "frontend_root": {"type": "string"},
+    "backend_root": {"type": ["string", "null"]},
+    "data_root": {"type": ["string", "null"]},
+    "required_paths": {"type": "array", "items": {"type": "string"}},
+    "manifest_fields": {"type": "array", "items": {"type": "string"}},
+    "validation_checks": {"type": "array", "items": {"type": "string"}},
+    "commands": {"type": "array", "items": {"$ref": "#/$defs/command"}},
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "notes_localized": {"type": "array", "items": {"$ref": "#/$defs/localizedText"}}
+  }
+}

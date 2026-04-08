@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appneedsclaw://artifacts/complaint-records/1.0.0",
+  "title": "Complaint Records Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "record_schema",
+    "run_id",
+    "query",
+    "generated_at",
+    "degraded",
+    "sources_requested",
+    "successful_sources",
+    "failed_sources",
+    "items"
+  ],
+  "properties": {
+    "schema": {
+      "const": "complaint-records"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "record_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {
+          "const": "complaint-record"
+        },
+        "version": {
+          "const": "1.0.0"
+        }
+      }
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "query": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "degraded": {
+      "type": "boolean"
+    },
+    "sources_requested": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "successful_sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "failed_sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "appneedsclaw://records/complaint-record/1.0.0"
+      }
+    }
+  }
+}

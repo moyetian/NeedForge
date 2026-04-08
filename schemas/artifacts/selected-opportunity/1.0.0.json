@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appneedsclaw://artifacts/selected-opportunity/1.0.0",
+  "title": "Selected Opportunity Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "run_id",
+    "generated_at",
+    "source_artifact",
+    "selected_opportunity",
+    "rejected_opportunity_ids",
+    "rationale"
+  ],
+  "properties": {
+    "schema": {"const": "selected-opportunity"},
+    "schema_version": {"const": "1.0.0"},
+    "run_id": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "source_artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phase", "artifact_name", "path"],
+      "properties": {
+        "phase": {"type": "string"},
+        "artifact_name": {"type": "string"},
+        "path": {"type": "string"}
+      }
+    },
+    "selected_opportunity": {
+      "type": "object"
+    },
+    "rejected_opportunity_ids": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "rationale": {"type": "string"}
+  }
+}

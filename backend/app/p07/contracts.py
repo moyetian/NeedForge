@@ -1,0 +1,6 @@
+from __future__ import annotations
+
+RUNTIME_SMOKE_REPORT_SCHEMA_NAME = "runtime-smoke-report"
+RUNTIME_SMOKE_REPORT_SCHEMA_VERSION = "1.0.0"
+RUNTIME_SMOKE_BATCH_REPORT_SCHEMA_NAME = "runtime-smoke-batch-report"
+RUNTIME_SMOKE_BATCH_REPORT_SCHEMA_VERSION = "1.0.0"

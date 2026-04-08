@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appneedsclaw://artifacts/opportunity-report/1.1.0",
+  "title": "Opportunity Report Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": {
+        "en": {"type": "string"},
+        "zh": {"type": "string"}
+      }
+    },
+    "scorecard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["score", "reasons", "reasons_localized"],
+      "properties": {
+        "score": {"type": "integer"},
+        "reasons": {"type": "array", "items": {"type": "string"}},
+        "reasons_localized": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/localizedText"}
+        }
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "run_id",
+    "generated_at",
+    "rubric_version",
+    "awaiting_selection",
+    "source_artifact",
+    "top_opportunity_ids",
+    "opportunities"
+  ],
+  "properties": {
+    "schema": {"const": "opportunity-report"},
+    "schema_version": {"const": "1.1.0"},
+    "run_id": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "rubric_version": {"type": "string"},
+    "awaiting_selection": {"type": "boolean"},
+    "source_artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phase", "artifact_name", "path"],
+      "properties": {
+        "phase": {"type": "string"},
+        "artifact_name": {"type": "string"},
+        "path": {"type": "string"}
+      }
+    },
+    "top_opportunity_ids": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "opportunities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "opportunity_id",
+          "cluster_id",
+          "title",
+          "title_localized",
+          "hypothesis",
+          "hypothesis_localized",
+          "rationale",
+          "rationale_localized",
+          "supported_by_template",
+          "evidence_ids",
+          "advocate",
+          "skeptic",
+          "synthesizer",
+          "total_score",
+          "recommendation"
+        ],
+        "properties": {
+          "opportunity_id": {"type": "string"},
+          "cluster_id": {"type": "string"},
+          "title": {"type": "string"},
+          "title_localized": {"$ref": "#/$defs/localizedText"},
+          "hypothesis": {"type": "string"},
+          "hypothesis_localized": {"$ref": "#/$defs/localizedText"},
+          "rationale": {"type": "string"},
+          "rationale_localized": {"$ref": "#/$defs/localizedText"},
+          "supported_by_template": {"type": "boolean"},
+          "evidence_ids": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "advocate": {"$ref": "#/$defs/scorecard"},
+          "skeptic": {"$ref": "#/$defs/scorecard"},
+          "synthesizer": {"$ref": "#/$defs/scorecard"},
+          "total_score": {"type": "integer"},
+          "recommendation": {"type": "string", "enum": ["advance", "review"]}
+        }
+      }
+    }
+  }
+}

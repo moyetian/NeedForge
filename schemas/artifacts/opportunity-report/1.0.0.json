@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appneedsclaw://artifacts/opportunity-report/1.0.0",
+  "title": "Opportunity Report Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "run_id",
+    "generated_at",
+    "rubric_version",
+    "awaiting_selection",
+    "source_artifact",
+    "top_opportunity_ids",
+    "opportunities"
+  ],
+  "properties": {
+    "schema": {"const": "opportunity-report"},
+    "schema_version": {"const": "1.0.0"},
+    "run_id": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "rubric_version": {"type": "string"},
+    "awaiting_selection": {"type": "boolean"},
+    "source_artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phase", "artifact_name", "path"],
+      "properties": {
+        "phase": {"type": "string"},
+        "artifact_name": {"type": "string"},
+        "path": {"type": "string"}
+      }
+    },
+    "top_opportunity_ids": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "opportunities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "opportunity_id",
+          "cluster_id",
+          "title",
+          "hypothesis",
+          "rationale",
+          "supported_by_template",
+          "evidence_ids",
+          "advocate",
+          "skeptic",
+          "synthesizer",
+          "total_score",
+          "recommendation"
+        ],
+        "properties": {
+          "opportunity_id": {"type": "string"},
+          "cluster_id": {"type": "string"},
+          "title": {"type": "string"},
+          "hypothesis": {"type": "string"},
+          "rationale": {"type": "string"},
+          "supported_by_template": {"type": "boolean"},
+          "evidence_ids": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "advocate": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["score", "reasons"],
+            "properties": {
+              "score": {"type": "integer"},
+              "reasons": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "skeptic": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["score", "reasons"],
+            "properties": {
+              "score": {"type": "integer"},
+              "reasons": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "synthesizer": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["score", "reasons"],
+            "properties": {
+              "score": {"type": "integer"},
+              "reasons": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "total_score": {"type": "integer"},
+          "recommendation": {"type": "string", "enum": ["advance", "review"]}
+        }
+      }
+    }
+  }
+}

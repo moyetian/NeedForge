@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appneedsclaw://contracts/template-capability/1.0.0",
+  "title": "Template Capability Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": {
+        "en": {"type": "string"},
+        "zh": {"type": "string"}
+      }
+    }
+  },
+  "required": [
+    "capability",
+    "display_name",
+    "display_name_localized",
+    "support_level",
+    "notes",
+    "notes_localized"
+  ],
+  "properties": {
+    "capability": {"type": "string"},
+    "display_name": {"type": "string"},
+    "display_name_localized": {"$ref": "#/$defs/localizedText"},
+    "support_level": {
+      "type": "string",
+      "enum": ["supported", "planned", "unsupported"]
+    },
+    "notes": {"type": ["string", "null"]},
+    "notes_localized": {
+      "oneOf": [
+        {"$ref": "#/$defs/localizedText"},
+        {"type": "null"}
+      ]
+    }
+  }
+}

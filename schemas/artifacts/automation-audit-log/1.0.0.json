@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "needforge://artifacts/automation-audit-log/1.0.0",
+  "title": "Automation Audit Log Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "decisionStatus": {
+      "type": "string",
+      "enum": [
+        "execute",
+        "executed",
+        "approval_required",
+        "guardrail_blocked",
+        "stopped",
+        "max_steps_reached"
+      ]
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "phase",
+        "action",
+        "status",
+        "reason",
+        "completed_at",
+        "step_index",
+        "current_phase_before",
+        "run_status_before",
+        "current_phase_after",
+        "run_status_after",
+        "guardrails"
+      ],
+      "properties": {
+        "phase": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/decisionStatus"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "completed_at": {
+          "type": "string"
+        },
+        "step_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "current_phase_before": {
+          "type": "string"
+        },
+        "run_status_before": {
+          "type": "string"
+        },
+        "current_phase_after": {
+          "type": "string"
+        },
+        "run_status_after": {
+          "type": "string"
+        },
+        "guardrails": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "artifact_names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "degradation": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "run_id",
+    "generated_at",
+    "started_at",
+    "finished_at",
+    "drive_request",
+    "automation",
+    "summary",
+    "decision_counts",
+    "attempt_summary",
+    "decisions"
+  ],
+  "properties": {
+    "schema": {
+      "const": "automation-audit-log"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": "string"
+    },
+    "finished_at": {
+      "type": "string"
+    },
+    "drive_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "max_steps"],
+      "properties": {
+        "source": {
+          "const": "automation-drive"
+        },
+        "max_steps": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "automation": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "overall_action",
+        "reason",
+        "executed_steps",
+        "final_phase",
+        "final_status",
+        "max_steps"
+      ],
+      "properties": {
+        "overall_action": {
+          "$ref": "#/$defs/decisionStatus"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "executed_steps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "final_phase": {
+          "type": "string"
+        },
+        "final_status": {
+          "type": "string"
+        },
+        "max_steps": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "decision_counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "attempt_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_attempts",
+        "retry_attempts",
+        "latest_attempt_id",
+        "latest_attempt_status"
+      ],
+      "properties": {
+        "total_attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "retry_attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "latest_attempt_id": {
+          "type": "string"
+        },
+        "latest_attempt_status": {
+          "type": "string"
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/decision"
+      }
+    }
+  }
+}

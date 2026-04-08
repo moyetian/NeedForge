@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appneedsclaw://contracts/template-smoke-gate/1.0.0",
+  "title": "Template Smoke Gate Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": {
+        "en": {"type": "string"},
+        "zh": {"type": "string"}
+      }
+    },
+    "stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stage_id",
+        "stage_name",
+        "stage_name_localized",
+        "gate_type",
+        "status",
+        "required",
+        "baseline_name",
+        "report_path",
+        "expected_key",
+        "expected_value",
+        "notes",
+        "notes_localized"
+      ],
+      "properties": {
+        "stage_id": {"type": "string"},
+        "stage_name": {"type": "string"},
+        "stage_name_localized": {"$ref": "#/$defs/localizedText"},
+        "gate_type": {"type": "string"},
+        "status": {"type": "string", "enum": ["available", "planned"]},
+        "required": {"type": "boolean"},
+        "baseline_name": {"type": "string"},
+        "report_path": {"type": "string"},
+        "expected_key": {"type": "string"},
+        "expected_value": {"type": "string"},
+        "notes": {"type": "array", "items": {"type": "string"}},
+        "notes_localized": {"type": "array", "items": {"$ref": "#/$defs/localizedText"}}
+      }
+    }
+  },
+  "required": ["template_id", "plan_id", "status", "stages"],
+  "properties": {
+    "template_id": {"type": "string"},
+    "plan_id": {"type": "string"},
+    "status": {"type": "string", "enum": ["available", "planned"]},
+    "stages": {"type": "array", "items": {"$ref": "#/$defs/stage"}}
+  }
+}

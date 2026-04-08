@@ -1,0 +1,92 @@
+{
+  "query": "routine tracker",
+  "sources": {
+    "google-play": [
+      {
+        "app_name": "Routine Sprint",
+        "rating": 2,
+        "review_title": "Too much setup before my first routine",
+        "review_body": "I wanted to log one morning routine quickly, but the app made me configure categories, reminders, and extra fields before I could start.",
+        "review_url": "https://play.google.com/store/apps/details?id=com.example.routinesprint&reviewId=gp1",
+        "reviewed_at": "2026-01-14T08:20:00Z",
+        "region": "us"
+      },
+      {
+        "app_name": "Routine Sprint",
+        "rating": 2,
+        "review_title": "Logging a routine takes too many taps",
+        "review_body": "Opening the app, finding the routine, and logging progress should take a few seconds, not a whole mini workflow.",
+        "review_url": "https://play.google.com/store/apps/details?id=com.example.routinesprint&reviewId=gp2",
+        "reviewed_at": "2026-02-10T11:10:00Z",
+        "region": "au"
+      },
+      {
+        "app_name": "Reset Routine",
+        "rating": 1,
+        "review_title": "Missing one day feels like failure",
+        "review_body": "If I miss one day the routine app basically punishes me instead of helping me restart without guilt.",
+        "review_url": "https://play.google.com/store/apps/details?id=com.example.resetroutine&reviewId=gp3",
+        "reviewed_at": "2026-02-28T17:00:00Z",
+        "region": "gb"
+      }
+    ],
+    "reddit": [
+      {
+        "subreddit": "productivity",
+        "topic": "routine tracker",
+        "score": 71,
+        "title": "Need a routine tracker that helps me restart",
+        "body": "I keep dropping my routines after a bad week. I want a tool that helps me recover and restart instead of shaming me for a broken streak.",
+        "permalink": "https://www.reddit.com/r/productivity/comments/routine1",
+        "created_at": "2026-01-31T13:20:00Z"
+      },
+      {
+        "subreddit": "selfimprovement",
+        "topic": "routine tracker",
+        "score": 62,
+        "title": "One tap routine logging should be normal",
+        "body": "Every routine tracker I test still takes too many taps. I want to open it, log the routine, and leave in under ten seconds.",
+        "permalink": "https://www.reddit.com/r/selfimprovement/comments/routine2",
+        "created_at": "2026-02-19T18:40:00Z"
+      },
+      {
+        "subreddit": "minimalism",
+        "topic": "routine tracker",
+        "score": 39,
+        "title": "Why is every routine app so noisy?",
+        "body": "I just want a plain routine tracker, not a dashboard full of charts, badges, and clutter around the actual list.",
+        "permalink": "https://www.reddit.com/r/minimalism/comments/routine3",
+        "created_at": "2026-03-04T09:10:00Z"
+      }
+    ],
+    "hn-algolia": [
+      {
+        "topic": "routine tracker",
+        "points": 28,
+        "title": "Routine setup is heavier than the routine itself",
+        "comment_text": "The best routine tracker would skip all the ceremony. Setup and daily logging should happen in a few seconds.",
+        "source_url": "https://news.ycombinator.com/item?id=110001",
+        "created_at": "2026-02-05T06:45:00Z",
+        "author": "tinyloops"
+      },
+      {
+        "topic": "routine tracker",
+        "points": 22,
+        "title": "The real gap is restart-friendly routine software",
+        "comment_text": "People miss days. The product should guide recovery after interruptions instead of doubling down on streak guilt.",
+        "source_url": "https://news.ycombinator.com/item?id=110002",
+        "created_at": "2026-02-20T14:30:00Z",
+        "author": "restartmaker"
+      },
+      {
+        "topic": "routine tracker",
+        "points": 17,
+        "title": "Most routine dashboards hide the actual work",
+        "comment_text": "Feature-heavy dashboards add clutter when all I need is a clean routine list and the next action.",
+        "source_url": "https://news.ycombinator.com/item?id=110003",
+        "created_at": "2026-03-02T19:50:00Z",
+        "author": "quietflows"
+      }
+    ]
+  }
+}

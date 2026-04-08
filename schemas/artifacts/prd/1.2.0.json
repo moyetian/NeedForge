@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appneedsclaw://artifacts/prd/1.2.0",
+  "title": "PRD Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": {
+        "en": {"type": "string"},
+        "zh": {"type": "string"}
+      }
+    },
+    "templateSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "name",
+        "name_localized",
+        "lifecycle",
+        "generation_status",
+        "frontend_stack",
+        "backend_stack",
+        "datastore",
+        "capability_summary"
+      ],
+      "properties": {
+        "template_id": {"type": "string"},
+        "name": {"type": "string"},
+        "name_localized": {"$ref": "#/$defs/localizedText"},
+        "lifecycle": {"type": "string"},
+        "generation_status": {"type": "string"},
+        "frontend_stack": {"type": "string"},
+        "backend_stack": {"type": "string"},
+        "datastore": {"type": "string"},
+        "capability_summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["supported", "planned", "unsupported"],
+          "properties": {
+            "supported": {"type": "integer", "minimum": 0},
+            "planned": {"type": "integer", "minimum": 0},
+            "unsupported": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "generated_at",
+    "scope_status",
+    "source_artifact",
+    "template",
+    "selected_opportunity",
+    "document",
+    "features",
+    "blocked_features",
+    "excluded_feature_ids"
+  ],
+  "properties": {
+    "schema": {"const": "prd"},
+    "schema_version": {"const": "1.2.0"},
+    "generated_at": {"type": "string"},
+    "scope_status": {"type": "string", "enum": ["awaiting_confirmation", "confirmed"]},
+    "source_artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phase", "artifact_name", "path"],
+      "properties": {
+        "phase": {"type": "string"},
+        "artifact_name": {"type": "string"},
+        "path": {"type": "string"}
+      }
+    },
+    "template": {"$ref": "#/$defs/templateSummary"},
+    "selected_opportunity": {"type": "object"},
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "selected_opportunity_id",
+        "product_name",
+        "product_name_localized",
+        "product_thesis",
+        "product_thesis_localized",
+        "target_user",
+        "target_user_localized",
+        "problem_statement",
+        "problem_statement_localized",
+        "goals",
+        "goals_localized",
+        "non_goals",
+        "non_goals_localized",
+        "p0_feature_ids",
+        "p1_feature_ids",
+        "blocked_feature_ids"
+      ],
+      "properties": {
+        "run_id": {"type": "string"},
+        "selected_opportunity_id": {"type": "string"},
+        "product_name": {"type": "string"},
+        "product_name_localized": {"$ref": "#/$defs/localizedText"},
+        "product_thesis": {"type": "string"},
+        "product_thesis_localized": {"$ref": "#/$defs/localizedText"},
+        "target_user": {"type": "string"},
+        "target_user_localized": {"$ref": "#/$defs/localizedText"},
+        "problem_statement": {"type": "string"},
+        "problem_statement_localized": {"$ref": "#/$defs/localizedText"},
+        "goals": {"type": "array", "items": {"type": "string"}},
+        "goals_localized": {"type": "array", "items": {"$ref": "#/$defs/localizedText"}},
+        "non_goals": {"type": "array", "items": {"type": "string"}},
+        "non_goals_localized": {"type": "array", "items": {"$ref": "#/$defs/localizedText"}},
+        "p0_feature_ids": {"type": "array", "items": {"type": "string"}},
+        "p1_feature_ids": {"type": "array", "items": {"type": "string"}},
+        "blocked_feature_ids": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "features": {"type": "array", "items": {"type": "object"}},
+    "blocked_features": {"type": "array", "items": {"type": "object"}},
+    "excluded_feature_ids": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  }
+}

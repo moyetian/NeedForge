@@ -1,0 +1,92 @@
+{
+  "query": "goal tracker",
+  "sources": {
+    "google-play": [
+      {
+        "app_name": "Goal Board Lite",
+        "rating": 2,
+        "review_title": "The dashboard is doing too much",
+        "review_body": "I opened a goal tracker and immediately got charts, badges, and popups. I just wanted a simple place to see my active goals.",
+        "review_url": "https://play.google.com/store/apps/details?id=com.example.goalboardlite&reviewId=gp1",
+        "reviewed_at": "2026-01-16T07:50:00Z",
+        "region": "us"
+      },
+      {
+        "app_name": "Goal Board Lite",
+        "rating": 1,
+        "review_title": "Badges everywhere",
+        "review_body": "The app keeps pushing gamification, confetti, and noisy widgets when a plain goal list would be better.",
+        "review_url": "https://play.google.com/store/apps/details?id=com.example.goalboardlite&reviewId=gp2",
+        "reviewed_at": "2026-02-12T12:05:00Z",
+        "region": "ca"
+      },
+      {
+        "app_name": "Goal Board Lite",
+        "rating": 2,
+        "review_title": "First goal setup is still too heavy",
+        "review_body": "Why do I have to configure so much before I can log the first goal update? The setup flow feels heavy and slow.",
+        "review_url": "https://play.google.com/store/apps/details?id=com.example.goalboardlite&reviewId=gp3",
+        "reviewed_at": "2026-03-01T16:40:00Z",
+        "region": "gb"
+      }
+    ],
+    "reddit": [
+      {
+        "subreddit": "minimalism",
+        "topic": "goal tracker",
+        "score": 68,
+        "title": "I just need a plain goal tracker",
+        "body": "Most goal trackers add clutter, dashboards, and badges. I want something minimalist that shows the goals and gets out of the way.",
+        "permalink": "https://www.reddit.com/r/minimalism/comments/goal1",
+        "created_at": "2026-02-01T15:10:00Z"
+      },
+      {
+        "subreddit": "productivity",
+        "topic": "goal tracker",
+        "score": 57,
+        "title": "Goal logging should take seconds",
+        "body": "Updating a goal should be quick. If it takes too many taps or too much setup, I stop using the tracker.",
+        "permalink": "https://www.reddit.com/r/productivity/comments/goal2",
+        "created_at": "2026-02-22T18:05:00Z"
+      },
+      {
+        "subreddit": "selfimprovement",
+        "topic": "goal tracker",
+        "score": 44,
+        "title": "Missing a week should not kill the whole flow",
+        "body": "I need a goal tracker that helps me recover after a missed week instead of making the broken streak feel like total failure.",
+        "permalink": "https://www.reddit.com/r/selfimprovement/comments/goal3",
+        "created_at": "2026-03-05T09:55:00Z"
+      }
+    ],
+    "hn-algolia": [
+      {
+        "topic": "goal tracker",
+        "points": 24,
+        "title": "Goal software should be calmer",
+        "comment_text": "A lot of goal tools bury the goals behind dashboards and chrome. The strongest product choice might be removing the clutter.",
+        "source_url": "https://news.ycombinator.com/item?id=120001",
+        "created_at": "2026-02-08T05:35:00Z",
+        "author": "simpleboard"
+      },
+      {
+        "topic": "goal tracker",
+        "points": 19,
+        "title": "Fast goal updates beat deep setup",
+        "comment_text": "The best goal tracker would let me update progress in a few seconds instead of forcing a heavy setup flow.",
+        "source_url": "https://news.ycombinator.com/item?id=120002",
+        "created_at": "2026-02-24T13:25:00Z",
+        "author": "fastplanning"
+      },
+      {
+        "topic": "goal tracker",
+        "points": 16,
+        "title": "Broken streaks need recovery support",
+        "comment_text": "When a weekly goal slips, the software should help me recover and restart instead of amplifying guilt.",
+        "source_url": "https://news.ycombinator.com/item?id=120003",
+        "created_at": "2026-03-06T20:15:00Z",
+        "author": "softreset"
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "appneedsclaw://contracts/template-registry/1.0.0",
+  "title": "Template Registry Entry",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh"],
+      "properties": {
+        "en": {"type": "string"},
+        "zh": {"type": "string"}
+      }
+    },
+    "capability": {
+      "$ref": "appneedsclaw://contracts/template-capability/1.0.0"
+    }
+  },
+  "required": [
+    "template_id",
+    "name",
+    "name_localized",
+    "description",
+    "description_localized",
+    "lifecycle",
+    "generation_status",
+    "default_selected",
+    "frontend_stack",
+    "backend_stack",
+    "datastore",
+    "capability_schema_name",
+    "capability_schema_version",
+    "capabilities",
+    "template_guardrails",
+    "template_guardrails_localized",
+    "capability_summary"
+  ],
+  "properties": {
+    "template_id": {"type": "string"},
+    "name": {"type": "string"},
+    "name_localized": {"$ref": "#/$defs/localizedText"},
+    "description": {"type": "string"},
+    "description_localized": {"$ref": "#/$defs/localizedText"},
+    "lifecycle": {
+      "type": "string",
+      "enum": ["active", "planned"]
+    },
+    "generation_status": {
+      "type": "string",
+      "enum": ["available", "planned"]
+    },
+    "default_selected": {"type": "boolean"},
+    "frontend_stack": {"type": "string"},
+    "backend_stack": {"type": "string"},
+    "datastore": {"type": "string"},
+    "capability_schema_name": {"const": "template-capability"},
+    "capability_schema_version": {"const": "1.0.0"},
+    "capabilities": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/capability"}
+    },
+    "template_guardrails": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "template_guardrails_localized": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/localizedText"}
+    },
+    "capability_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["supported", "planned", "unsupported"],
+      "properties": {
+        "supported": {"type": "integer", "minimum": 0},
+        "planned": {"type": "integer", "minimum": 0},
+        "unsupported": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}
